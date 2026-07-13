@@ -1,87 +1,210 @@
-# URL Shortener API
+# 🔗 URL Shortener - Spring Boot
 
-A secure URL Shortener REST API built with Spring Boot.
+A RESTful URL Shortener application built using **Spring Boot**, **Spring Security**, **JPA (Hibernate)**, and **MySQL**. This application allows users to register, log in, generate short URLs, and redirect users to the original URLs.
 
-## Features
+---
 
-- User Registration
-- User Login using JWT Authentication
-- Create Short URLs
-- Custom Short Codes
-- URL Expiration
-- QR Code Generation
-- Redirect Short URL
-- Swagger API Documentation
-- MySQL Database
-- Docker Support
+## 🚀 Features
 
-## Technologies Used
+- 👤 User Registration
+- 🔐 User Login
+- 🔒 Password Encryption using BCrypt
+- 🔗 Generate Short URLs
+- 🌐 Redirect to Original URLs
+- 🗄️ MySQL Database Integration
+- 📡 RESTful APIs
+- 🧪 API Testing with Postman
+- 📁 Clean Layered Architecture
 
-- Java 17
+---
+
+## 🛠️ Tech Stack
+
+- Java 21
 - Spring Boot
 - Spring Security
-- JWT
-- Spring Data JPA
+- Spring Data JPA (Hibernate)
 - MySQL
 - Maven
-- Swagger OpenAPI
-- Docker
+- Postman
+- Git & GitHub
 
-## Project Structure
+---
 
+## 📂 Project Structure
+
+```
 src
-├── controller
-├── service
-├── repository
-├── entity
-├── dto
-├── security
-├── config
+├── main
+│   ├── java
+│   │   └── com
+│   │       └── priyanka
+│   │           └── urlshortener
+│   │               ├── config
+│   │               ├── controller
+│   │               ├── dto
+│   │               ├── entity
+│   │               ├── repository
+│   │               ├── security
+│   │               ├── service
+│   │               └── UrlShortenerApplication.java
+│   └── resources
+│       └── application.properties
+└── test
+```
 
-## Getting Started
+---
 
-### Clone Repository
+## 📌 API Endpoints
+
+### Authentication
+
+### Register User
+
+```
+POST /api/auth/register
+```
+
+### Login User
+
+```
+POST /api/auth/login
+```
+
+---
+
+### URL Operations
+
+### Create Short URL
+
+```
+POST /api/url/shorten
+```
+
+### Redirect to Original URL
+
+```
+GET /{shortCode}
+```
+
+---
+
+## 🗄️ Database Tables
+
+### users
+
+| Column | Type |
+|---------|------|
+| id | BIGINT |
+| name | VARCHAR |
+| email | VARCHAR |
+| password | VARCHAR |
+
+---
+
+### url_mapping
+
+| Column | Type |
+|---------|------|
+| id | BIGINT |
+| original_url | TEXT |
+| short_code | VARCHAR |
+| created_at | TIMESTAMP |
+| user_id | BIGINT |
+
+---
+
+## 📸 Screenshots
+
+Screenshots are available in the **screenshots/** folder.
+
+- ✅ User Registration
+- ✅ User Login
+- ✅ URL Shortening
+- ✅ URL Redirection
+- ✅ MySQL Users Table
+- ✅ MySQL URL Mapping Table
+
+---
+
+## ▶️ How to Run
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/urlshortener.git
+git clone https://github.com/Priya-droid-hub/url-shortener-springboot.git
 ```
 
-### Configure Database
+### 2. Navigate to the Project
 
-Open
-
-```
-src/main/resources/application.properties
+```bash
+cd url-shortener-springboot
 ```
 
-Update:
+### 3. Configure MySQL
+
+Update your `application.properties` file with your MySQL username and password.
+
+Example:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/url_shortener
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
+spring.datasource.url=jdbc:mysql://localhost:3306/urlshortener
+spring.datasource.username=root
+spring.datasource.password=your_password
 ```
 
-### Run
+### 4. Build the Project
 
 ```bash
-./mvnw spring-boot:run
+mvn clean install
 ```
 
-or
+### 5. Run the Application
 
 ```bash
 mvn spring-boot:run
 ```
 
-## API Documentation
+or run the `UrlShortenerApplication.java` file from IntelliJ IDEA.
 
-After running:
+---
 
-```
-http://localhost:8080/swagger-ui/index.html
-```
+## 🧪 Testing
 
-## Author
+Use **Postman** to test the following APIs:
 
-Priyanka Jagtap
+- Register User
+- Login User
+- Create Short URL
+- Redirect Using Short URL
+
+---
+
+## 🔮 Future Enhancements
+
+- JWT Authentication
+- Custom URL Alias
+- URL Expiration
+- QR Code Generation
+- Click Analytics
+- User Dashboard
+- Docker Support
+- AWS Deployment
+
+---
+
+## 👩‍💻 Author
+
+**Priyanka Jagtap**
+
+GitHub: https://github.com/Priya-droid-hub
+
+---
+
+## 📜 License
+
+This project is created for learning and educational purposes.
+
+---
+
+⭐ If you like this project, don't forget to **Star** the repository!
